@@ -75,7 +75,7 @@ Session Manager で閉域網EC2へ接続し、外部インターネットへの�
 ### ③ 異常ログ（`ERROR`）送信から自動検知・メール通知の計測結果
 * **検証内容：** `aws logs put-log-events` コマンドにて `ERROR: Batch job queue hold timeout` を送信。
 * **計測結果：** ログ送信から **約1分30秒後** に CloudWatch アラーム（`prod-batch-error-alarm`）が `In alarm` 状態へ遷移し、SNS経由で指定メールアドレスへ警告メールが着信。**目標要件（MTTD 3分以内）を達成**した。
-<img width="1509" height="735" alt="FireShot Capture 752 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/72543438-700e-4f5b-b62d-7340216d7d65" />
+<img width="1509" height="735" alt="FireShot Capture 752 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/5a70925f-3379-4631-bd96-486e2d0b55e0" />
 <img width="590" height="1278" alt="IMG_8709" src="https://github.com/user-attachments/assets/eca474a6-c286-4580-af48-8fe44ffd5fa7" />
 <img width="590" height="1278" alt="IMG_8710" src="https://github.com/user-attachments/assets/1d9b9128-cc58-489d-9e15-7dd06d155496" />
 <img width="590" height="1278" alt="IMG_8711" src="https://github.com/user-attachments/assets/0e6f4dc0-8283-4686-ad15-226cddbe72db" />
