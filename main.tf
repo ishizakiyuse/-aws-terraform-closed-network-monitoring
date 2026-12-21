@@ -4,6 +4,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -78,15 +82,24 @@ resource "aws_vpc_endpoint" "interface_endpoints" {
   tags = { Name = "vpce-${each.key}" }
 }
 
-# 4. Secrets Manager（秘密情報管理）
+# 4. Secrets Manager（random_passwordによりコード内の平文ハードコードを完全排除）
+resource "random_password" "db_password" {
+  length           = 24
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
 resource "aws_secretsmanager_secret" "db_secret" {
   name                    = "prod-db-credentials-v2"
   recovery_window_in_days = 0
 }
 
 resource "aws_secretsmanager_secret_version" "db_secret_val" {
-  secret_id     = aws_secretsmanager_secret.db_secret.id
-  secret_string = jsonencode({ username = "admin", password = "SuperSecureProdPassword2026!" })
+  secret_id = aws_secretsmanager_secret.db_secret.id
+  secret_string = jsonencode({
+    username = "db_admin"
+    password = random_password.db_password.result
+  })
 }
 
 # 5. CloudWatch Logs & メトリクスフィルター & アラーム & SNS通知
