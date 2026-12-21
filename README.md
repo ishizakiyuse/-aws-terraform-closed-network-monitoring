@@ -64,18 +64,16 @@ Session Manager で閉域網EC2へ接続し、外部インターネットへの�
 
 
 
-② 通信不具合時の切り分け観点と実機確認
+### ② 通信不具合時の切り分け観点と実機確認
+閉域網環境でAWSサービスへ接続できない場合、原因候補は大きく **①DNS名前解決（プライベートDNS有効化漏れ） ②セキュリティグループ（443番ポート許可漏れ） ③VPCエンドポイントの配置 ④IAMロールの権限不足** の4点に分かれます。本検証では以下を実機コマンドで切り分け確認しました。
 
-閉域網環境でAWSサービスへ接続できない場合、原因候補は大きく ①DNS名前解決（プライベートDNS有効化漏れ） ②セキュリティグループ（443番ポート許可漏れ） ③VPCエンドポイントの配置 ④IAMロールの権限不足 の4点に分かれます。
-本検証では以下を実機コマンドで切り分け確認しました。
-• 外部通信遮断の確認： curl -I -m 3 https://google.com がタイムアウトすることを確認し、外部経路がないことを証明。
-• 権限の確認： aws sts get-caller-identity により、EC2に意図した最小権限IAMロール（prod-closed-ec2-ops-role）がアタッチされていることを確認。
-• コマンド入力時のトラブル切り分け： ログ送信時、複数行コマンドの改行コードにより標準入力待ちで処理が停止する事象が発生。Ctrl+C で中断後、単一行コマンドへ切り分けて実行することで正常送信を完了させた。
+* **外部通信遮断の確認：** `curl -I -m 3 https://google.com` がタイムアウトすることを確認し、外部経路がないことを証明。
+* **権限の確認：** `aws sts get-caller-identity` により、EC2に意図した最小権限IAMロール（`prod-closed-ec2-ops-role`）がアタッチされていることを確認。
+* **コマンド入力時のトラブル切り分け：** ログ送信時、複数行コマンドの改行コードにより標準入力待ちで処理が停止する事象が発生。`Ctrl+C` で中断後、単一行コマンドへ切り分けて実行することで正常送信を完了させた。
 
-③ 異常ログ（ERROR）送信から自動検知・メール通知の計測結果
-
-• 検証内容： aws logs put-log-events コマンドにて ERROR: Batch job queue hold timeout を送信。
-• 計測結果： ログ送信から 約1分30秒後 に CloudWatch アラーム（prod-batch-error-alarm）が In alarm 状態へ遷移し、SNS経由で指定メールアドレスへ警告メールが着信。目標要件（MTTD 3分以内）を達成した。
+### ③ 異常ログ（`ERROR`）送信から自動検知・メール通知の計測結果
+* **検証内容：** `aws logs put-log-events` コマンドにて `ERROR: Batch job queue hold timeout` を送信。
+* **計測結果：** ログ送信から **約1分30秒後** に CloudWatch アラーム（`prod-batch-error-alarm`）が `In alarm` 状態へ遷移し、SNS経由で指定メールアドレスへ警告メールが着信。**目標要件（MTTD 3分以内）を達成**した。
 <img width="1509" height="735" alt="FireShot Capture 752 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/72543438-700e-4f5b-b62d-7340216d7d65" />
 <img width="590" height="1278" alt="IMG_8709" src="https://github.com/user-attachments/assets/eca474a6-c286-4580-af48-8fe44ffd5fa7" />
 <img width="590" height="1278" alt="IMG_8710" src="https://github.com/user-attachments/assets/1d9b9128-cc58-489d-9e15-7dd06d155496" />
