@@ -59,7 +59,8 @@ graph TB
 ① 閉域網からの秘密情報取得とネットワーク遮断の検証
 
 Session Manager で閉域網EC2へ接続し、外部インターネットへの通信が遮断された状態のまま、VPCエンドポイント経由で Secrets Manager から認証情報を取得できることを確認しました。
-<img width="1509" height="735" alt="FireShot Capture 747 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/354c6cb3-e0f1-44bc-8d1e-08446d7c6ee8" />
+<img width="1509" height="735" alt="FireShot Capture 747 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/c5262c01-d379-4dad-a57d-f1adc5228b9e" />
+
 <img width="1509" height="735" alt="FireShot Capture 748 - i-0aed62044a33a55a1 session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/d0b16b0f-6237-4332-9207-6d881b91033b" />
 
 
